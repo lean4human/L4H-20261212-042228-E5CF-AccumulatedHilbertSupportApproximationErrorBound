@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-042228-E5CF-AccumulatedHilbertSupportApproximationErrorBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $d$, define\n$$\\sigma_d(v)^2=\\inf\\left\\{\\left\\|v-\\sum_{j=1}^d c_j a_j\\right\\|^2 : a_1,\\ldots,a_d\\in\\operatorname{supp}(\\mu),\\quad c_1,\\ldots,c_d\\in\\mathbb R\\right\\}.$$\nSupport points may repeat and all coefficients are arbitrary real numbers. Does the ordinary real series converge with the following bound on its sum?\n$$\\sum_{d=1}^{\\infty}\\sigma_d(v)^2\\leq 1$$",
+          "title": "Accumulated best-term squared errors from probability supports in Hilbert spaces",
+          "value": "The bound asks whether the actual support of a probability measure always allows best-term errors with a common bound on their total."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，定义\n$$\\sigma_d(v)^2=\\inf\\left\\{\\left\\|v-\\sum_{j=1}^d c_j a_j\\right\\|^2 : a_1,\\ldots,a_d\\in\\operatorname{supp}(\\mu),\\quad c_1,\\ldots,c_d\\in\\mathbb R\\right\\}.$$\n支撑点可以重复，系数可取任意实数。该普通实数级数是否收敛，且其和满足下列不等式？\n$$\\sum_{d=1}^{\\infty}\\sigma_d(v)^2\\leq 1$$",
+          "title": "希尔伯特空间中概率测度支撑点最佳项逼近的累积平方误差界",
+          "value": "该界检验用概率测度的实际支撑点逼近其重心时，各最佳项平方误差之和能否有统一上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ekene E."
+        ],
+        "locator": "MathOverflow question 509794, revision 2. Second paragraph of the question body, from the stated ultimate goal through the accumulated Hilbert support approximation bound.",
+        "path": "README.md",
+        "prior_credit": "Ekene E. posed the conjecture. The Trureturing project formalized a finitely supported Borel probability measure with a Bochner barycenter whose accumulated best-term squared errors exceed one.",
+        "revision": "e2c71a01a05fa059f5c2777685c1a842df31135d",
+        "sha256": "e57b43b4d1d07091490361088499a0c1844b0f62f2aad88c841184fd5fbcaa2f"
+      },
+      "state": "preparing",
+      "target_digest": "7006b796bc7d807b5e786a133cf0cacd0394808dac1a4a286fffad0c756ab0a5"
+    }
+  }
 }
