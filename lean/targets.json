@@ -24,6 +24,30 @@
           "value": "该界检验用概率测度的实际支撑点逼近其重心时，各最佳项平方误差之和能否有统一上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Support tuples may repeat entries. Coefficients may vanish. The series starts at one and allows equality at the bound. The real infimum and Bochner integral use Mathlib’s total conventions.",
+        "correspondence": {
+          "conclusion": "For each admissible measure, the best-term squared errors beginning at one have a real series sum and the sum is at most one.",
+          "correspondence": "Subtype coercion gives the ambient vectors for the integral and residual. The finite tuples and the shifted natural sequence give the original two index ranges.",
+          "definitions": "The closed unit ball supplies the measure domain. The support supplies the dictionary. A real infimum over tuples of support points and coefficients gives the squared error.",
+          "hypotheses": "The target quantifies over complete real inner product spaces with Borel measurable structures and probability measures on their closed unit balls.",
+          "reviewer": "site-review-JGrAOdpC9Z-OoR0nUryAS7qZdv2oeiFm-YOmObjXdaA",
+          "scope": "The second paragraph poses the Hilbert conjecture independently. The first paragraph poses a separate finite sparse quadratic bound. The frozen statement reads unit ball as closed.",
+          "source_statement": "Revision two, paragraph two explicitly asks for an infinite accumulated bound for approximating the barycenter by support points of a probability on the unit ball."
+        },
+        "dependencies": "Mathlib supplies Borel and probability structures, the Bochner integral, finite sums, the real infimum and HasSum. The Trureturing refutation has a separate pinned citation.",
+        "domains": "The ambient space is a real Hilbert space in the declared Lean universe. Measures live on the closed unit ball, and coefficients and series totals are real.",
+        "evidence": {
+          "audit_sha256": "63888a04dcd4d0df9fa06695b15010aa1312a6bf2549fff7be183297d0fb4beb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a5613b4e432fd973670936ccb26d0729cf516979fa764be99464b4fc7930ae29"
+        },
+        "nonvacuity": "The Dirac measure at zero satisfies the premises. The cited witness has nonempty actual support, a Bochner-integrable inclusion and a convergent error series.",
+        "preparer": "site-publication-e2c71a01a05fa059f5c2777685c1a842df31135d",
+        "reviewer": "site-review-JGrAOdpC9Z-OoR0nUryAS7qZdv2oeiFm-YOmObjXdaA",
+        "source_sha256": "e57b43b4d1d07091490361088499a0c1844b0f62f2aad88c841184fd5fbcaa2f",
+        "target_digest": "7006b796bc7d807b5e786a133cf0cacd0394808dac1a4a286fffad0c756ab0a5"
+      },
       "source": {
         "authors": [
           "Ekene E."
@@ -34,7 +58,7 @@
         "revision": "e2c71a01a05fa059f5c2777685c1a842df31135d",
         "sha256": "e57b43b4d1d07091490361088499a0c1844b0f62f2aad88c841184fd5fbcaa2f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7006b796bc7d807b5e786a133cf0cacd0394808dac1a4a286fffad0c756ab0a5"
     }
   }
