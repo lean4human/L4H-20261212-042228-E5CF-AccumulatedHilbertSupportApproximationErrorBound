@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H$ be a real Hilbert space and $\\mu$ a Borel probability measure on its closed unit ball.",
+      "id": "hilbert-probability",
+      "lean_fragment": "  ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n    [MeasurableSpace H] [BorelSpace H],\n    let UnitBall := {a : H // ‖a‖ ≤ 1}\n    ∀ (μ : Measure UnitBall), IsProbabilityMeasure μ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $v=\\int a\\,\\mathrm{d}\\mu(a)$ using the Bochner integral. The support is the topological support of $\\mu$ in the unit ball.",
+      "id": "bochner-barycenter",
+      "lean_fragment": "let v : H := ∫ b : UnitBall, (b : H) ∂μ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $d$, define\n$$\\sigma_d(v)^2=\\inf\\left\\{\\left\\|v-\\sum_{j=1}^d c_j a_j\\right\\|^2 : a_1,\\ldots,a_d\\in\\operatorname{supp}(\\mu),\\quad c_1,\\ldots,c_d\\in\\mathbb R\\right\\}.$$\nSupport points may repeat and all coefficients are arbitrary real numbers.",
+      "id": "support-error-infimum",
+      "lean_fragment": "      let σSq (d : ℕ) : ℝ :=\n        sInf {r | ∃ (a : Fin d → UnitBall) (c : Fin d → ℝ),\n          (∀ j, a j ∈ μ.support) ∧\n          r = ‖v - ∑ j, c j • (a j : H)‖ ^ 2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the ordinary real series converge with the following bound on its sum?\n$$\\sum_{d=1}^{\\infty}\\sigma_d(v)^2\\leq 1$$",
+      "id": "ordinary-series-bound",
+      "lean_fragment": "∃ T : ℝ, HasSum (fun n : ℕ => σSq (n + 1)) T ∧ T ≤ 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e2c71a01a05fa059f5c2777685c1a842df31135d",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the actual support, arbitrary real coefficients, the infimum of squared errors and the existence of a real series total at most one.",
+      "credit": "Ekene E. posed the conjecture in the second paragraph of the second revision of MathOverflow question 509794. Trureturing later formalized a counterexample with sixty-four atoms.",
+      "motivation": "The question asks whether the best-term squared errors for the barycenter of every probability on the closed unit ball of a real Hilbert space have a total bounded by one.",
+      "statement": "For each positive integer $d$, define\n$$\\sigma_d(v)^2=\\inf\\left\\{\\left\\|v-\\sum_{j=1}^d c_j a_j\\right\\|^2 : a_1,\\ldots,a_d\\in\\operatorname{supp}(\\mu),\\quad c_1,\\ldots,c_d\\in\\mathbb R\\right\\}.$$\nSupport points may repeat and all coefficients are arbitrary real numbers. Does the ordinary real series converge with the following bound on its sum?\n$$\\sum_{d=1}^{\\infty}\\sigma_d(v)^2\\leq 1$$",
+      "title": "Accumulated best-term squared errors from probability supports in Hilbert spaces"
+    },
+    "zh": {
+      "contribution": "形式化明确了拓扑支撑、任意实系数和平方误差的下确界，并把累积界写成普通实数级数有和且其和至多为一。",
+      "credit": "Ekene E. 在 MathOverflow 第 509794 题第 2 版正文第二段提出该猜想。Trureturing 随后形式化了含六十四个原子的反例。",
+      "motivation": "原问题考察实希尔伯特空间闭单位球上任意概率测度的重心，询问用支撑点做最佳项逼近的平方误差之和是否统一不超过一。",
+      "statement": "对每个正整数 $d$，定义\n$$\\sigma_d(v)^2=\\inf\\left\\{\\left\\|v-\\sum_{j=1}^d c_j a_j\\right\\|^2 : a_1,\\ldots,a_d\\in\\operatorname{supp}(\\mu),\\quad c_1,\\ldots,c_d\\in\\mathbb R\\right\\}.$$\n支撑点可以重复，系数可取任意实数。该普通实数级数是否收敛，且其和满足下列不等式？\n$$\\sum_{d=1}^{\\infty}\\sigma_d(v)^2\\leq 1$$",
+      "title": "希尔伯特空间中概率测度支撑点最佳项逼近的累积平方误差界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-042228-E5CF-AccumulatedHilbertSupportApproximationErrorBound",
+  "review_scope": {
+    "boundary_cases": "Support tuples may repeat entries. Coefficients may vanish. The series starts at one and allows equality at the bound. The real infimum and Bochner integral use Mathlib’s total conventions.",
+    "correspondence": {
+      "conclusion": "For each admissible measure, the best-term squared errors beginning at one have a real series sum and the sum is at most one.",
+      "correspondence": "Subtype coercion gives the ambient vectors for the integral and residual. The finite tuples and the shifted natural sequence give the original two index ranges.",
+      "definitions": "The closed unit ball supplies the measure domain. The support supplies the dictionary. A real infimum over tuples of support points and coefficients gives the squared error.",
+      "hypotheses": "The target quantifies over complete real inner product spaces with Borel measurable structures and probability measures on their closed unit balls.",
+      "reviewer": "site-review-JGrAOdpC9Z-OoR0nUryAS7qZdv2oeiFm-YOmObjXdaA",
+      "scope": "The second paragraph poses the Hilbert conjecture independently. The first paragraph poses a separate finite sparse quadratic bound. The frozen statement reads unit ball as closed.",
+      "source_statement": "Revision two, paragraph two explicitly asks for an infinite accumulated bound for approximating the barycenter by support points of a probability on the unit ball."
+    },
+    "dependencies": "Mathlib supplies Borel and probability structures, the Bochner integral, finite sums, the real infimum and HasSum. The Trureturing refutation has a separate pinned citation.",
+    "domains": "The ambient space is a real Hilbert space in the declared Lean universe. Measures live on the closed unit ball, and coefficients and series totals are real.",
+    "nonvacuity": "The Dirac measure at zero satisfies the premises. The cited witness has nonempty actual support, a Bochner-integrable inclusion and a convergent error series.",
+    "preparer": "site-publication-e2c71a01a05fa059f5c2777685c1a842df31135d",
+    "reviewer": "site-review-JGrAOdpC9Z-OoR0nUryAS7qZdv2oeiFm-YOmObjXdaA",
+    "source_sha256": "e57b43b4d1d07091490361088499a0c1844b0f62f2aad88c841184fd5fbcaa2f",
+    "target_digest": "7006b796bc7d807b5e786a133cf0cacd0394808dac1a4a286fffad0c756ab0a5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ekene E."
+    ],
+    "locator": "MathOverflow question 509794, revision 2. Second paragraph of the question body, from the stated ultimate goal through the accumulated Hilbert support approximation bound.",
+    "path": "README.md",
+    "prior_credit": "Ekene E. posed the conjecture. The Trureturing project formalized a finitely supported Borel probability measure with a Bochner barycenter whose accumulated best-term squared errors exceed one.",
+    "revision": "e2c71a01a05fa059f5c2777685c1a842df31135d",
+    "sha256": "e57b43b4d1d07091490361088499a0c1844b0f62f2aad88c841184fd5fbcaa2f"
+  },
+  "source_digest": "e57b43b4d1d07091490361088499a0c1844b0f62f2aad88c841184fd5fbcaa2f",
+  "sources": {
+    "README.md": {
+      "sha256": "e57b43b4d1d07091490361088499a0c1844b0f62f2aad88c841184fd5fbcaa2f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen MeasureTheory\n\ndef wishpool_target_prop : Prop :=\n  ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]\n    [MeasurableSpace H] [BorelSpace H],\n    let UnitBall := {a : H // ‖a‖ ≤ 1}\n    ∀ (μ : Measure UnitBall), IsProbabilityMeasure μ →\n      let v : H := ∫ b : UnitBall, (b : H) ∂μ\n      let σSq (d : ℕ) : ℝ :=\n        sInf {r | ∃ (a : Fin d → UnitBall) (c : Fin d → ℝ),\n          (∀ j, a j ∈ μ.support) ∧\n          r = ‖v - ∑ j, c j • (a j : H)‖ ^ 2}\n      ∃ T : ℝ, HasSum (fun n : ℕ => σSq (n + 1)) T ∧ T ≤ 1\n",
+    "state": "preparing",
+    "target_digest": "7006b796bc7d807b5e786a133cf0cacd0394808dac1a4a286fffad0c756ab0a5"
+  },
+  "target_id": "proposition"
+}

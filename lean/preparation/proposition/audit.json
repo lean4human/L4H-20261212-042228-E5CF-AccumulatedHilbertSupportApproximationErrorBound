@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The closed ball includes norm-one vectors and zero. The domain includes finite-dimensional and infinite-dimensional Hilbert spaces.",
+      "clause": "hilbert-probability",
+      "conclusion": "The domain and probability hypotheses govern every term of the series and the proposed bound for the same measure.",
+      "definitions": "The ball consists of vectors of norm at most one. Its measurable structure is induced by the Borel structure of the ambient space.",
+      "dependencies": "Mathlib supplies the normed group, real inner product, completeness, Borel and probability structures.",
+      "hypotheses": "A complete real inner product space gives the Hilbert setting. IsProbabilityMeasure requires the measure to have mass one.",
+      "nonvacuity": "A Dirac probability at the origin satisfies the premises. The cited refutation uses sixty-four atoms in a real Euclidean Hilbert space.",
+      "quantifiers": "The outer quantifiers range over every real Hilbert space in the declared Lean universe and then every probability measure on its unit ball.",
+      "scope_and_credit": "Ekene E. specifies the real Hilbert space and its unit-ball probability measure in paragraph two. The frozen version uses the closed-ball convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a Bochner-integrable inclusion the formal integral is the usual barycenter. The frozen Hilbert refutation explicitly establishes integrability for its witness.",
+      "clause": "bochner-barycenter",
+      "conclusion": "Each residual measures the displacement of a linear combination of support points from this same barycenter.",
+      "definitions": "The integral takes the inclusion of the ball into the ambient Hilbert space. The dictionary consists of points in the topological support on the ball subtype.",
+      "dependencies": "Mathlib supplies the Bochner integral and the topology on the subtype. The fixed solution establishes integrability and support equality for its witness.",
+      "hypotheses": "The Borel probability hypotheses precede the integral. Lean uses the totalized Mathlib Bochner integral.",
+      "nonvacuity": "Finite atomic probabilities provide integrable inclusions. The prior solution computes its witness’s barycenter and proves that the atoms are its actual support.",
+      "quantifiers": "For each admissible measure the target defines one barycenter, shared across every term count and every approximation.",
+      "scope_and_credit": "The integral and support are part of Ekene E.’s formulation. Trureturing verified the barycenter and support of its counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repetitions and zero coefficients allow padding whenever the support is nonempty. The real infimum uses Mathlib’s total convention.",
+      "clause": "support-error-infimum",
+      "conclusion": "The term is the real infimum of the squared residual norms with the coefficient and point indices paired.",
+      "definitions": "Each candidate error is the square of the Hilbert norm of the difference between the barycenter and the finite weighted sum.",
+      "dependencies": "Mathlib supplies scalar multiplication, the finite sum, the norm and the real infimum. The prior solution identifies the witness optimization set in both directions.",
+      "hypotheses": "Every selected point lies in the support of the same probability measure. The real coefficients can have either sign or be zero.",
+      "nonvacuity": "For a measure with nonempty support a repeated support point and zero coefficients give one squared norm in the set. All such squared norms are nonnegative.",
+      "quantifiers": "For each term count, the infimum ranges over all tuples of that length in the actual support and all corresponding tuples of real coefficients.",
+      "scope_and_credit": "Ekene E.’s second paragraph uses the support-based infimum over real coefficients. The actual support condition and the placement of the square agree.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The series begins with the one-term error and includes no zero-term error. Equality at the upper bound is permitted.",
+      "clause": "ordinary-series-bound",
+      "conclusion": "The source and target ask whether the series converges with sum at most one. The fixed refutation exhibits an admissible convergent series with total greater than one.",
+      "definitions": "The natural-number index is shifted by one. HasSum denotes convergence of the ordinary real series to the specified total.",
+      "dependencies": "Mathlib supplies HasSum and uniqueness of the total. The pinned result proves the negation of the matching claim.",
+      "hypotheses": "The preceding probability and support clauses apply to the same measure throughout, and the terms are nonnegative squared errors.",
+      "nonvacuity": "Dirac probability at zero gives a zero-error series. The fixed finite atomic example gives a convergent series with a zero tail and sum greater than one.",
+      "quantifiers": "For each admissible space and probability measure there exists a real total for the full error series with the required bound on that total.",
+      "scope_and_credit": "The infinite series bound is the directly posed second conjecture by Ekene E. The later finite atomic counterexample is credited to Trureturing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a5613b4e432fd973670936ccb26d0729cf516979fa764be99464b4fc7930ae29",
+  "repository": "lean4human/L4H-20261212-042228-E5CF-AccumulatedHilbertSupportApproximationErrorBound",
+  "reviewer_operation": "site-review-JGrAOdpC9Z-OoR0nUryAS7qZdv2oeiFm-YOmObjXdaA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first paragraph of the fixed MathOverflow revision asks for a finite accumulated sparse quadratic bound. The second paragraph reports a weaker pointwise estimate and explicitly poses the independent Hilbert space conjecture. The anchored clauses cover the Hilbert probability domain, barycenter and topological support, squared error definition, and convergence with the proposed upper bound. The later Trureturing refutation is cited separately.",
+  "source_digest": "e57b43b4d1d07091490361088499a0c1844b0f62f2aad88c841184fd5fbcaa2f",
+  "target_id": "proposition"
+}
